@@ -1,9 +1,8 @@
 name = Views Flag Refresh
 description = Views Flag Refresh allows site administrators to configure which views are refreshed automatically via AJAX when certain flags are selected.
-dependencies[] = flag
-dependencies[] = views
-core = 7.x
+backdrop = 1.x
+type = module
 package = Views
 
-files[] = views_flag_refresh.views.inc
-files[] = views_flag_refresh_plugin_display_extender.inc
+dependencies[] = flag
+dependencies[] = views

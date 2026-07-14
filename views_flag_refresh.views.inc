@@ -9,7 +9,7 @@
  * Implements hook_views_plugins().
  */
 function views_flag_refresh_views_plugins() {
-  $path = drupal_get_path('module', 'views_flag_refresh');
+  $path = backdrop_get_path('module', 'views_flag_refresh');
   $plugins = array();
   $plugins['display_extender']['views_flag_refresh'] = array(
     'title' => t('Refresh view by Flag'),

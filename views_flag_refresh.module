@@ -7,6 +7,15 @@
  */
 
 /**
+ * Implements hook_autoload_info().
+ */
+function views_flag_refresh_autoload_info() {
+  return array(
+    'views_flag_refresh_plugin_display_extender' => 'views_flag_refresh_plugin_display_extender.inc',
+  );
+}
+
+/**
  * Implements hook_views_api().
  */
 function views_flag_refresh_views_api() {
@@ -56,11 +65,11 @@ function views_flag_refresh_widget_options_get() {
  *   An array of widget definitions.
  */
 function views_flag_refresh_widgets_get($reset = FALSE) {
-  $widgets = drupal_static(__FUNCTION__);
+  $widgets = backdrop_static(__FUNCTION__);
 
   if (NULL === $widgets) {
     $widgets = module_invoke_all('views_flag_refresh_widgets');
-    drupal_alter('views_flag_refresh_widgets', $widgets);
+    backdrop_alter('views_flag_refresh_widgets', $widgets);
   }
   return $widgets;
 }
@@ -84,19 +93,19 @@ function views_flag_refresh_preprocess_views_view(&$vars) {
  *   An object containing the view.
  */
 function views_flag_refresh_add_js($view) {
-  $processed = drupal_static(__FUNCTION__);
+  $processed = backdrop_static(__FUNCTION__);
 
   // Only adds the core javascript files and settings once. The file isn't a
   // problem, but the settings become an array if they are added more than once.
   if (NULL === $processed) {
-    $path = drupal_get_path('module', 'views_flag_refresh');
-    drupal_add_js($path . '/views_flag_refresh.js');
+    $path = backdrop_get_path('module', 'views_flag_refresh');
+    backdrop_add_js($path . '/views_flag_refresh.js');
     $settings = array(
       'viewsFlagRefresh' => array(
         'imagePath' => base_path() . $path . '/images',
       ),
     );
-    drupal_add_js($settings, 'setting');
+    backdrop_add_js($settings, 'setting');
     $processed = TRUE;
   }
 
@@ -114,10 +123,10 @@ function views_flag_refresh_add_js($view) {
         $widget = 'default';
       }
       if (isset($widgets[$widget]['js file'])) {
-        drupal_add_js($widgets[$widget]['js file']);
+        backdrop_add_js($widgets[$widget]['js file']);
       }
       if (isset($widgets[$widget]['css file'])) {
-        drupal_add_css($widgets[$widget]['css file']);
+        backdrop_add_css($widgets[$widget]['css file']);
       }
 
       // Adds widget information to the javascript settings.
@@ -128,7 +137,7 @@ function views_flag_refresh_add_js($view) {
       );
     }
   }
-  drupal_add_js($settings, 'setting');
+  backdrop_add_js($settings, 'setting');
 }
 
 /**
@@ -147,7 +156,7 @@ function views_flag_refresh_views_flag_refresh_widgets() {
     'theme hook'      => 'throbber',
     'theme hook post' => 'throbberPost',
     'description'     => t('Display a throbber image in place of the view content while it is being refreshed.'),
-    'css file'        => drupal_get_path('module', 'views_flag_refresh') . '/views_flag_refresh.css',
+    'css file'        => backdrop_get_path('module', 'views_flag_refresh') . '/views_flag_refresh.css',
   );
 
   return $widgets;
