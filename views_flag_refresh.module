@@ -99,7 +99,7 @@ function views_flag_refresh_add_js($view) {
   // problem, but the settings become an array if they are added more than once.
   if (NULL === $processed) {
     $path = backdrop_get_path('module', 'views_flag_refresh');
-    backdrop_add_js($path . '/views_flag_refresh.js');
+    backdrop_add_js($path . '/js/views_flag_refresh.js');
     $settings = array(
       'viewsFlagRefresh' => array(
         'imagePath' => base_path() . $path . '/images',
@@ -156,7 +156,7 @@ function views_flag_refresh_views_flag_refresh_widgets() {
     'theme hook'      => 'throbber',
     'theme hook post' => 'throbberPost',
     'description'     => t('Display a throbber image in place of the view content while it is being refreshed.'),
-    'css file'        => backdrop_get_path('module', 'views_flag_refresh') . '/views_flag_refresh.css',
+    'css file'        => backdrop_get_path('module', 'views_flag_refresh') . '/css/views_flag_refresh.css',
   );
 
   return $widgets;
